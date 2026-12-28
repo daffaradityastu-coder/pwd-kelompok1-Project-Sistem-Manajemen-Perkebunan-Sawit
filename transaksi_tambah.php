@@ -73,10 +73,72 @@ mysqli_close($koneksi);
                 </fieldset>
 
                 <fieldset>
-                    
+                    <legend>Rincian Komoditas</legend>
+                    <div class="table-resposif">
+                        <table id="table-item-transaksi">
+                            <thead>
+                                <tr>
+                                    <th>Komoditas & Blok Kebun</th>
+                                    <th>Harga Satuan (Rp)</th>
+                                    <th>Stok Tersedia</th>
+                                    <th>Jumlah Kirim</th>
+                                    <th>Subtotal (Rp)</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-item-trasaksi">
+                                <tr class="baris-item">
+                                    <td>
+                                        <select name="komoditas_id[]" class="pilih-komoditas" required>
+                                            <option value="" data-harga="0" data-stok="0">-- Pilih Komoditas --</option>
+                                            <?php foreach ($daftar_komoditas as $kmd) { ?>
+                                                <option value="<?php echo (int) ($kmd["id"]); ?>"
+                                                    data-harga="<?php echo (int)($kmd["harga_satuan"]); ?>"
+                                                    data-stok="<?php echo (int)($kmd["stok"]); ?>">
+                                                    <?php echo htmlspecialchars($kmd["nama_komoditasm"] . " - " . $kmd["nama_komoditas"] . " (" . $kmd["blok_asal"] . ")"); ?>
+                                                </option>
+                                            <?php } ?>
+                                    </td>
+                                    <td>
+                                        <input type="number" class="tampil-harga" value="0" readonly>
+                                    </td>
+                                    <td>
+                                        <input type="number" class="tampil-stok" value="0" readonly>
+                                    </td>
+                                    <td>
+                                        <input type="number" name="jumlah[]" class="input-jumlah" min="1" value="1" required>
+                                    </td>
+                                    <td>
+                                        <input type="number" class="tampil-subtotal" value="0" readonly>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-hapus btn-hapus-baris">Hapus</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="aksi-bawah-tabel">
+                        <button type="button" id="btn-tambah-baris" class="btn-sekunder">+ Tambah Baris Item</button>
+                        <div class="kotak-total">
+                            <span>Total Keseluruhan Transakasi:</span>
+                            <strong id="tampil-total-keseluruhan">Rp 0</strong>
+                        </div>
+                    </div>
                 </fieldset>
+
+                <div class="grup-tombol">
+                    <button type="submit" class="btn-utama">Simpan Transaksi</button>
+                    <a href="transaksi_riwayat.php" class="btn-sekunder">Batal</a>
+                </div>
             </form>
         </div>
     </main>
+    
+    <footer>
+        <p>&copy; 2026 Sistem Informasi Manajemen Perkebunan Sawit</p>
+    </footer>
+    <script src="js/transaksi_tambah.js"></script>
 </body>
 </html>
