@@ -7,7 +7,7 @@ $nama_komoditas = "";
 $blok_asal = "";
 $satuan = "Kg";
 $harga_satuan = "";
-$stok = ""; 
+$stok = "";
 $errors = array();
 $daftar_satuan = array("Kg", "Ton", "Janjang");
 
@@ -74,14 +74,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 mysqli_close($koneksi);
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Komoditas | SIM Perkebunan Sawit</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="navbar">
@@ -104,26 +103,27 @@ mysqli_close($koneksi);
             </form>
         </div>
     </header>
+
     <main>
         <section class="kontainer-konten form-sedang">
             <h2>Tambah Data Komoditas Sawit</h2>
 
             <?php if (!empty($errors)) { ?>
-                <div class="pesan-error">
+                <div class="pesan-gagal">
                     <ul>
-                        <?php foreach ($errors as $error): ?>
-                            <li><?php echo htmlspecialchars($error); ?></li>
-                        <?php endforeach; ?>
+                        <?php foreach ($errors as $err) { ?>
+                            <li><?php echo htmlspecialchars($err); ?></li>
+                        <?php } ?>
                     </ul>
                 </div>
             <?php } ?>
-                            
+
             <form id="form-komoditas" action="tambah_komoditas.php" method="post">
                 <label for="kode_komoditas">Kode Komoditas</label>
                 <input type="text" id="kode_komoditas" name="kode_komoditas" value="<?php echo htmlspecialchars($kode_komoditas); ?>" placeholder="Contoh: KMD-006" maxlength="20" required>
 
                 <label for="nama_komoditas">Nama Komoditas / Produk Sawit</label>
-                <input type="text" id="nama_komoditas" name="nama_komoditas" value="<?php echo htmlspecialchars($nama_komoditas); ?>" placeholder="Contoh: TBS Grade A" maxlength="100" required>
+                <input type="text" id="nama_komoditas" name="nama_komoditas" value="<?php echo htmlspecialchars($nama_komoditas); ?>" placeholder="Contoh: TBS Tenera Unggul" maxlength="100" required>
 
                 <label for="blok_asal">Blok Kebun / Lokasi Asal</label>
                 <input type="text" id="blok_asal" name="blok_asal" value="<?php echo htmlspecialchars($blok_asal); ?>" placeholder="Contoh: Blok C1 - Afdeling III" maxlength="50" required>
@@ -152,6 +152,6 @@ mysqli_close($koneksi);
     <footer>
         <p>&copy; 2026 Sistem Informasi Manajemen Perkebunan Sawit - Program Studi D3 Teknik Informatika</p>
     </footer>
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>

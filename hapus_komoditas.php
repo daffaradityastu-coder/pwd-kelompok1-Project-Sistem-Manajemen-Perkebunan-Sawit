@@ -18,7 +18,7 @@ if ($id === "" || !ctype_digit($id)) {
 
 $id_angka = (int) $id;
 
-//buat ngeccek komoditasnya pernah dipake di detail_tansaksi biar ngga nabrak FK
+// Cek apakah komoditas pernah dipakai pada detail_transaksi agar tidak melanggar Foreign Key
 $sql_cek = "SELECT id FROM detail_transaksi WHERE komoditas_id = ? LIMIT 1";
 $stmt_cek = mysqli_prepare($koneksi, $sql_cek);
 mysqli_stmt_bind_param($stmt_cek, "i", $id_angka);

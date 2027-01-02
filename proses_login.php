@@ -16,7 +16,7 @@ if ($username === "" || $password === "") {
     exit;
 }
 
-$sql = "SELECT id, username, password, nama_lengkap FROM users WHERE username = ?";
+$sql = "SELECT id, username, password, nama_lengkap, jabatan FROM users WHERE username = ?";
 $stmt = mysqli_prepare($koneksi, $sql);
 $user = null;
 
@@ -27,6 +27,7 @@ if ($stmt) {
     $user = mysqli_fetch_assoc($hasil);
     mysqli_stmt_close($stmt);
 }
+
 mysqli_close($koneksi);
 
 if ($user && password_verify($password, $user["password"])) {
@@ -34,6 +35,7 @@ if ($user && password_verify($password, $user["password"])) {
     $_SESSION["user_id"] = (int) $user["id"];
     $_SESSION["username"] = $user["username"];
     $_SESSION["nama_lengkap"] = $user["nama_lengkap"];
+    $_SESSION["jabatan"] = $user["jabatan"];
 
     header("Location: index.php");
     exit;
